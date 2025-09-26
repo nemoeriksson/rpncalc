@@ -25,7 +25,7 @@ operator as_operatortype(char *token)
 			return SUB;
 		case '/':
 			return DIV;
-		case '*':
+		case 'x':
 			return MUL;
 		default:
 			return INVALID_OP;
@@ -34,8 +34,8 @@ operator as_operatortype(char *token)
 
 int calculate(stack *s, operator op)
 {
-	int num1 = stack_get(s);
 	int num2 = stack_get(s);
+	int num1 = stack_get(s);
 	int result = 0;
 
 	switch (op)
@@ -93,7 +93,6 @@ int main(int argc, char **argv)
 			stack_add(calc_stack, atoi(argv[i]));
 	}
 
-
 	int result = stack_get(calc_stack);
 	
 	if (!stack_is_empty(calc_stack))
@@ -102,7 +101,6 @@ int main(int argc, char **argv)
 		stack_free(&calc_stack);
 		exit(EXIT_FAILURE);
 	}
-
 	printf("Result: %d\n", result);
 
 	stack_free(&calc_stack);

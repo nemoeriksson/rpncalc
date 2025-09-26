@@ -33,7 +33,8 @@ int stack_get(stack *s)
 	if (stack_is_empty(s))
 		return 0;
 
-	return s->values[--s->elements];
+	s->elements--;
+	return s->values[s->elements];
 }
 
 void stack_add(stack *s, int item)
@@ -41,7 +42,8 @@ void stack_add(stack *s, int item)
 	if (s->capacity <= s->elements+1)
 		s->values = realloc(s->values, sizeof(s->values)*2);
 
-	s->values[s->elements++] = item;
+	s->values[s->elements] = item;
+	s->elements++;
 }
 
 void stack_free(stack **s)
