@@ -81,7 +81,7 @@ int main(int argc, char **argv)
 		{
 			if (stack_length(calc_stack) < 2)
 			{
-				fprintf(stderr, "Invalid input syntax\n");
+				fprintf(stderr, "Invalid input syntax - Missing operand\n");
 				exit(EXIT_FAILURE);
 			}
 			
@@ -95,7 +95,17 @@ int main(int argc, char **argv)
 			stack_add(calc_stack, atoi(argv[i]));
 	}
 
-	printf("Result: %d\n", stack_get(calc_stack));
+
+	int result = stack_get(calc_stack);
+	
+	if (!stack_is_empty(calc_stack))
+	{
+		fprintf(stderr, "Invalid input syntax - Missing operator\n");
+		stack_free(&calc_stack);
+		exit(EXIT_FAILURE);
+	}
+
+	printf("Result: %d\n", result);
 
 	stack_free(&calc_stack);
 	exit(EXIT_SUCCESS);
