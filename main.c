@@ -4,17 +4,15 @@
 
 #include "stack.h"
 
-#define MAX_NUM_LEN 256
-
-typedef enum operatortype{
+typedef enum operator{
 	ADD,
 	SUB,
 	MUL,
 	DIV,
 	INVALID_OP
-} operatortype;
+} operator;
 
-operatortype as_operatortype(char *token)
+operator as_operatortype(char *token)
 {
 	if (strlen(token) != 1)
 		return INVALID_OP;
@@ -34,13 +32,13 @@ operatortype as_operatortype(char *token)
 	}
 }
 
-int calculate(stack *s, operatortype operator)
+int calculate(stack *s, operator op)
 {
 	int num1 = stack_get(s);
 	int num2 = stack_get(s);
 	int result = 0;
 
-	switch (operator)
+	switch (op)
 	{
 		case ADD:
 			result = num1 + num2;
@@ -55,7 +53,7 @@ int calculate(stack *s, operatortype operator)
 			result = num1 * num2;
 			break;
 		case INVALID_OP:
-			fprintf(stderr, "Unexpected error");
+			fprintf(stderr, "Unexpected operator");
 			return 1;
 	}
 
@@ -76,8 +74,8 @@ int main(int argc, char **argv)
 	
 	for (int i = 1; i < argc; i++)
 	{
-		operatortype operator = as_operatortype(argv[i]);
-		if (operator != INVALID_OP)
+		operator op = as_operatortype(argv[i]);
+		if (op != INVALID_OP)
 		{
 			if (stack_length(calc_stack) < 2)
 			{
@@ -85,7 +83,7 @@ int main(int argc, char **argv)
 				exit(EXIT_FAILURE);
 			}
 			
-			if (calculate(calc_stack, operator) == 1)
+			if (calculate(calc_stack, op) == 1)
 			{
 				stack_free(&calc_stack);
 				exit(EXIT_FAILURE);
