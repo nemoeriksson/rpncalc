@@ -12,7 +12,14 @@ typedef enum operator{
 	INVALID_OP
 } operator;
 
-operator as_operatortype(char *token)
+/**
+ * Converts a string to an operator if it's valid, otherwise
+ * returns INVALID_OP.
+ *
+ * @param token	The token to convert
+ * @return		An operator type, or INVALID_OP
+ */
+static operator as_operatortype(char *token)
 {
 	if (strlen(token) != 1)
 		return INVALID_OP;
@@ -32,7 +39,16 @@ operator as_operatortype(char *token)
 	}
 }
 
-int calculate(stack *s, operator op)
+/**
+ * Uses the two top elements from the stack and the
+ * provided operator to do the calculation. The result
+ * will be added to the top of the stack for future use.
+ *
+ * @param s		A stack with the values to calculate
+ * @param op	The operator to use for the calculation
+ *
+ */
+static int calculate(stack *s, operator op)
 {
 	int num2 = stack_get(s);
 	int num1 = stack_get(s);
